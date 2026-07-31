@@ -1,49 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Pale, aesthetic paper tone */
+  --bg-color: #F3F1EB; 
+  --text-primary: #222222;
+  
+  /* Pale, muted accents */
+  --accent-color: #8C9BAB; /* Muted slate blue */
+  --accent-secondary: #D9C5B2; /* Pale warm sand */
+  
+  --border-color: #222222;
+  --grid-color: rgba(34, 34, 34, 0.1);
+  --shadow: 4px 4px 0px #222222;
+  --shadow-hover: 8px 8px 0px #222222;
+  --shadow-active: 0px 0px 0px #222222;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  
+  /* 
+    The magic background:
+    1st layer: Radial gradient that is solid bg-color in the center (hiding the grid) and transparent at the edges
+    2nd/3rd layer: The actual blocky grid
+  */
+  background-image: 
+    radial-gradient(circle at center, var(--bg-color) 40%, transparent 90%),
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center center, center center, center center;
+  background-attachment: fixed;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Base Card */
+.brutal-card {
+  background: var(--bg-color);
+  border: 3px solid var(--border-color);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Button */
+.brutal-btn {
+  background: var(--accent-color);
+  color: #222222; /* Changed to dark text since the accent is pale */
+  border: 3px solid var(--border-color);
+  padding: 1rem 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0px var(--border-color);
+}
+
+.brutal-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--border-color);
+}
+
+/* Input */
+.brutal-input {
+  background: #FFFFFF;
+  border: 3px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 1rem 1.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  width: 100%;
+  outline: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-input:focus {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.brutal-input::placeholder {
+  color: var(--text-primary);
+  opacity: 0.5;
+}
+
+/* Typography */
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.25; 
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  margin-bottom: 1.5rem;
+  word-wrap: break-word;
+  /* Text shadow matches the new pale background to create a cutout effect */
+  text-shadow: 2px 2px 0px var(--bg-color), -2px -2px 0px var(--bg-color), 2px -2px 0px var(--bg-color), -2px 2px 0px var(--bg-color);
+}
+
+.highlight-bg {
+  background-color: var(--accent-secondary);
+  color: var(--text-primary);
+  padding: 0 0.5rem;
+  display: inline-block;
+  border: 3px solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--border-color);
+}
+
+h2, h3, h4 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+p {
+  font-size: 1.125rem;
+  font-weight: 500;
+  background: var(--bg-color);
+  display: inline-block;
+  line-height: 1.6;
+}
+
+/* Tag */
+.tag {
+  display: inline-block;
+  background: var(--border-color);
+  color: #FFFFFF;
+  border: 3px solid var(--border-color);
+  padding: 0.35rem 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+  margin-bottom: 1.5rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
