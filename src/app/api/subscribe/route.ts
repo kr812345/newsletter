@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     await Subscriber.create({ email });
 
     return NextResponse.json({ success: true, message: 'Subscribed successfully' });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Subscription error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

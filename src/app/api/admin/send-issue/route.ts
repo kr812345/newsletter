@@ -54,7 +54,7 @@ export async function POST(req: Request) {
       html: html,
     }));
 
-    const { data, error } = await resend.batch.send(batch);
+    const { error } = await resend.batch.send(batch);
 
     if (error) {
       console.error('Resend error:', error);
@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     await ContentDump.updateMany({ _id: { $in: dumps.map(d => d._id) } }, { $set: { usedInIssue: true } });
 
     return NextResponse.json({ success: true, message: `Sent to ${emails.length} subscribers` });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Send error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

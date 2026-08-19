@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Text or URL required' }, { status: 400 });
     }
 
-    let contentToSummarize = text || `Analyze the content at this URL: ${url}`;
+    const contentToSummarize = text || `Analyze the content at this URL: ${url}`;
 
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
     
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, dump });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Webhook error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

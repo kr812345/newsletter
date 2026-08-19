@@ -27,7 +27,7 @@ export default function Home() {
         alert(data.error || 'Something went wrong. Please try again.');
         setStatus('idle');
       }
-    } catch (err) {
+    } catch {
       alert('An error occurred. Please try again.');
       setStatus('idle');
     }
@@ -127,7 +127,7 @@ export default function Home() {
           {[1, 2, 3].map((item) => (
             <div key={item} className="brutal-card" style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'inline-block', background: 'var(--border-color)', color: '#FFFFFF', padding: '0.25rem 0.5rem', fontWeight: 700, fontSize: '0.875rem', alignSelf: 'flex-start', marginBottom: '1rem', textTransform: 'uppercase' }}>
-                ISSUE #{42 - item} // AUG 2026
+                ISSUE #{42 - item} {'//'} AUG 2026
               </div>
               
               <h4 style={{ fontSize: '1.25rem', marginBottom: '1rem', flex: 1 }}>
