@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/admin/send-issue",
+      "schedule": "0 13 * * 5"
+    }
+  ]
+}
